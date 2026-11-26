@@ -430,6 +430,7 @@ main > [data-tone=dark] { --s-text:var(--s-ink); --s-text-muted:#ffffff94; --s-l
   font-family:var(--s-font); font-size:clamp(52px,8.5vw,136px); font-weight:400; line-height:.94; letter-spacing:-.055em;
 }
 #cta .s-cta__title::after { display:none; }
+.s-cta__bio { max-width:52ch; margin:24px 0 0; font-size:clamp(15px,1.2vw,17px); line-height:1.6; color:#ffffffd9; }
 .s-cta__text { max-width:36ch; margin:24px 0 32px; font-size:clamp(16px,1.3vw,19px); line-height:1.55; color:#ffffffd9; }
 
 /* Contact: same content and admin bindings, restyled to match. */
@@ -505,4 +506,10 @@ main > [data-tone=dark] { --s-text:var(--s-ink); --s-text-muted:#ffffff94; --s-l
   main > section { min-height:0; }
   main > .section { justify-content:flex-start; padding-block:clamp(48px,9vh,72px); }
   .s-head { margin-bottom:28px; }
+}
+
+/* Mobile: the red "projects / one standard" section fills exactly one screen. */
+@media (max-width:767px) {
+  main > #cta { min-height:100vh; min-height:100svh; justify-content:center; }
+  #cta .s-cta__inner { align-self:center; }
 }

@@ -23,7 +23,6 @@ export function renderContent(data) {
   text('.s-about__focus-text', p.focusDescription);
   text('.s-hero__location, .s-about__location, .location-value', p.location);
   text('.about-title', p.role);
-  text('#about .section-lead', p.about);
   text('.contact-title', p.contactTitle);
   text('.connect-intro > p', p.contactIntro);
   text('.footer-description', p.footerDescription);
