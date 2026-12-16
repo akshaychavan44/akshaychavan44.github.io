@@ -304,6 +304,19 @@ main > [data-tone=dark] { --s-text:var(--s-ink); --s-text-muted:#ffffff94; --s-l
 .s-work__grid,.s-work__more { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(40px,4.5vw,64px) clamp(24px,3.5vw,56px); }
 .s-work__more { margin-top:clamp(40px,4.5vw,64px); }
 .s-work__more[hidden],.s-work__actions[hidden] { display:none; }
+/* An odd last card would sit alone in the left column with an empty half beside it.
+   It spans the full row instead: screenshot on the left, text on the right. */
+@media(min-width:768px) {
+  .s-work__grid > .s-project:last-child:nth-child(odd),
+  .s-work__more > .s-project:last-child:nth-child(odd) {
+    grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:center; gap:clamp(24px,3.5vw,56px);
+  }
+  .s-work__grid > .s-project--text:last-child:nth-child(odd),
+  .s-work__more > .s-project--text:last-child:nth-child(odd) { grid-template-columns:minmax(0,1fr); }
+  .s-work__grid > .s-project:last-child:nth-child(odd) .s-project__body,
+  .s-work__more > .s-project:last-child:nth-child(odd) .s-project__body { padding-top:0; }
+}
 .s-project__media {
   display:block; padding:clamp(28px,4.5vw,64px) clamp(28px,4.5vw,64px) clamp(36px,5vw,72px);
   border-radius:clamp(18px,2vw,28px); background:var(--s-stage); text-decoration:none;

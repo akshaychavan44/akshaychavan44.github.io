@@ -83,25 +83,6 @@
       "visible": true
     },
     {
-      "id": "project-11",
-      "title": "Campaign Budget Advisor — AI Ad Budget Agent",
-      "description": "An AI agent that splits a marketing budget across ads and placements using only proven results. Code makes every money decision through six checks, Gemini explains it and suggests better creatives, and an independent evaluator checks every decision. Built for the HackerRank Orchestrate challenge (December 2026).",
-      "image": "/images/campaign-budget-advisor.jpg",
-      "imageAlt": "Campaign Budget Advisor home page with evaluation results of 455 pass, 45 warn and 0 fail, and the agent's budget checks",
-      "liveUrl": "https://campaign-budget-advisor.vercel.app/",
-      "githubUrl": "",
-      "category": "Personal Project",
-      "tags": [
-        "Next.js",
-        "AI Agent",
-        "Google Gemini",
-        "Automated Evaluation",
-        "Vercel"
-      ],
-      "placement": "additional",
-      "visible": true
-    },
-    {
       "id": "project-4",
       "title": "Aarti Collection — Kids’ Clothing",
       "description": "A responsive kids’ clothing catalog with category pages, search, and filters by age and size. Product-level WhatsApp inquiries let customers check availability and place orders directly with the seller.",
