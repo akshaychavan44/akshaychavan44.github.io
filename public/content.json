@@ -25,26 +25,6 @@
   },
   "projects": [
     {
-      "id": "project-1",
-      "title": "Zootechx — CRM & ERP Platform",
-      "description": "A full-stack CRM/ERP platform with lead management, quotations, invoices, payments, and role-based dashboards for different teams.",
-      "image": "/images/zootechx.jpg",
-      "imageAlt": "Zootechx CRM dashboard",
-      "liveUrl": "https://zootechx.vercel.app/",
-      "githubUrl": "",
-      "category": "",
-      "tags": [
-        "Next.js",
-        "TypeScript",
-        "React",
-        "PostgreSQL",
-        "Node.js",
-        "Tailwind CSS"
-      ],
-      "placement": "selected",
-      "visible": true
-    },
-    {
       "id": "project-9",
       "title": "HR Workflow — AI Hiring Platform",
       "description": "An AI hiring platform built for a Zootechx client. HR creates a job by typing or speaking the role, AI grades each CV against its must-have and good-to-have skills with quotes as proof, and the app runs WhatsApp screening, Google Calendar interviews, and onboarding with offer letters.",
@@ -203,8 +183,8 @@
       "id": "project-8",
       "title": "Jewelrex",
       "description": "A full-stack luxury fine jewelry marketplace and bespoke commission platform connecting collectors with independent jewelers. Supports 0% commission and direct communication between clients and jewelers.",
-      "image": "",
-      "imageAlt": "",
+      "image": "/images/jewelrex.jpg",
+      "imageAlt": "Jewelrex home page with the headline Fine jewelry. A personal discovery., a gold ring and a pendant necklace",
       "liveUrl": "",
       "githubUrl": "",
       "category": "Full Stack Developer",
