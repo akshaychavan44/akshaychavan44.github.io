@@ -45,6 +45,26 @@
       "visible": true
     },
     {
+      "id": "project-9",
+      "title": "HR Workflow — AI Hiring Platform",
+      "description": "An AI hiring platform built for a Zootechx client. HR creates a job by typing or speaking the role, AI grades each CV against its must-have and good-to-have skills with quotes as proof, and the app runs WhatsApp screening, Google Calendar interviews, and onboarding with offer letters.",
+      "image": "/images/hr-workflow.jpg",
+      "imageAlt": "HR Workflow overview dashboard with screening summary, new job card, and open job cards",
+      "liveUrl": "",
+      "githubUrl": "",
+      "category": "Client Project · Zootechx",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "FastAPI",
+        "PostgreSQL",
+        "Google Gemini"
+      ],
+      "placement": "selected",
+      "visible": true
+    },
+    {
       "id": "project-2",
       "title": "DJ Impex — Textile Portfolio",
       "description": "A responsive textile portfolio showcasing fabric collections, company information, and inquiries through reusable, modern interfaces.",
@@ -80,6 +100,25 @@
         "React"
       ],
       "placement": "selected",
+      "visible": true
+    },
+    {
+      "id": "project-11",
+      "title": "Campaign Budget Advisor — AI Ad Budget Agent",
+      "description": "An AI agent that splits a marketing budget across ads and placements using only proven results. Code makes every money decision through six checks, Gemini explains it and suggests better creatives, and an independent evaluator checks every decision. Built for the HackerRank Orchestrate challenge (December 2026).",
+      "image": "/images/campaign-budget-advisor.jpg",
+      "imageAlt": "Campaign Budget Advisor home page with evaluation results of 455 pass, 45 warn and 0 fail, and the agent's budget checks",
+      "liveUrl": "https://campaign-budget-advisor.vercel.app/",
+      "githubUrl": "",
+      "category": "Personal Project",
+      "tags": [
+        "Next.js",
+        "AI Agent",
+        "Google Gemini",
+        "Automated Evaluation",
+        "Vercel"
+      ],
+      "placement": "additional",
       "visible": true
     },
     {
@@ -136,6 +175,26 @@
         "MongoDB",
         "JWT Auth",
         "REST APIs"
+      ],
+      "placement": "selected",
+      "visible": true
+    },
+    {
+      "id": "project-10",
+      "title": "AskSheet — AI Data Analyst",
+      "description": "An AI data analyst for Excel and Google Sheets. It auto-cleans uploaded data, turns plain-English questions into SQL, and returns a table, a chart, and an Excel download. Data is queried in the browser with DuckDB, and saved reports power a live dashboard with scheduled emails and alerts.",
+      "image": "/images/analyst.jpg",
+      "imageAlt": "Analyst landing page listing upload and auto-clean, ask in plain English, live dashboard, and scheduled emails",
+      "liveUrl": "https://analyst-pearl.vercel.app/",
+      "githubUrl": "https://github.com/akshaychavan44/analyst",
+      "category": "Personal Project",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "DuckDB",
+        "Supabase",
+        "Vercel AI SDK",
+        "Google Gemini"
       ],
       "placement": "selected",
       "visible": true
