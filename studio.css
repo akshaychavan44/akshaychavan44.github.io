@@ -516,14 +516,15 @@ main > [data-tone=dark] { --s-text:var(--s-ink); --s-text-muted:#ffffff94; --s-l
 /* Contact: a letter to fill in, with the contact details and an envelope beside it
    (letter-form.js). Contact and the one-line footer share a single screen on desktop. */
 :root { --footer-height:60px; }
+/* Both run almost edge to edge, with the same side margin as the strip under the hero. */
+#contact .s-write,.site-footer .footer-inner { width:calc(100% - clamp(36px,6.4vw,96px)); max-width:1760px; }
 main > #contact {
   min-height:calc(100svh - var(--footer-height));
   padding-block:calc(var(--header-height,67px) + clamp(18px,3.4vh,40px)) clamp(18px,3.4vh,40px);
 }
 #contact .s-write {
-  display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); grid-template-rows:auto 1fr;
-  grid-template-areas:"letter head" "letter post"; column-gap:clamp(36px,5vw,80px); row-gap:18px;
-  max-width:1180px;
+  display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); grid-template-rows:auto 1fr;
+  grid-template-areas:"letter head" "letter post"; column-gap:clamp(36px,4.4vw,80px); row-gap:18px;
 }
 .s-write__head { grid-area:head; }
 .s-letter { grid-area:letter; }
@@ -534,7 +535,7 @@ main > #contact {
   max-width:none; margin:10px 0 0; font-family:var(--s-font); font-size:clamp(32px,3.2vw,46px); font-weight:400;
   line-height:1.02; letter-spacing:-.045em; text-wrap:balance;
 }
-#contact .connect-intro > p { max-width:46ch; margin:12px 0 0; font-size:14px; line-height:1.55; }
+#contact .connect-intro > p { max-width:64ch; text-wrap:pretty; margin:12px 0 0; font-size:14px; line-height:1.55; }
 .s-reach { display:grid; gap:2px; margin:0; padding:14px 0 0; border-top:1px solid var(--tone-ink-line); list-style:none; font-size:15px; }
 .s-reach li { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; }
 .s-reach li > span { width:40px; font-size:13px; color:var(--tone-ink-muted); }
@@ -558,7 +559,7 @@ main > #contact {
   border:0; border-radius:0; background:transparent; color:var(--s-paper-ink); font:inherit; letter-spacing:inherit; outline:0;
 }
 .s-letter .s-letter__line input {
-  flex:0 1 240px; min-width:0; padding:2px 2px 4px;
+  flex:1 1 240px; min-width:0; padding:2px 2px 4px;
   border-bottom:1px solid #00000040; transition:border-color .25s ease;
 }
 .s-letter ::placeholder { color:#0000007a; opacity:1; }
@@ -579,8 +580,9 @@ main > #contact {
 .s-letter .s-letter__block textarea {
   display:block; width:100%; min-height:calc(var(--letter-line) * 3); margin:2px 0 14px; padding:0 2px; resize:none; overflow:hidden;
   line-height:var(--letter-line);
-  /* Ruled paper: one hairline per row of text. The clear last pixel stops a stray line above the first row. */
-  background:repeating-linear-gradient(transparent 0 calc(var(--letter-line) - 2px),var(--rule,#00000033) calc(var(--letter-line) - 2px) calc(var(--letter-line) - 1px),transparent calc(var(--letter-line) - 1px) var(--letter-line));
+  /* Ruled paper: one line per row of text. The soft edges keep each line whole on the tilted
+     page at any browser zoom; a hard 1px line breaks up into dashes. */
+  background:repeating-linear-gradient(transparent 0 calc(var(--letter-line) - 3px),var(--rule,#00000033) calc(var(--letter-line) - 1.5px),transparent var(--letter-line));
 }
 .s-letter .s-letter__block textarea:focus { --rule:#e5262b8c; }
 .s-letter__end { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 24px; margin-top:18px; }
@@ -602,12 +604,12 @@ main > #contact {
 
 .s-post { display:flex; flex-direction:column; justify-content:space-between; gap:18px; min-width:0; }
 .s-envelope {
-  width:min(100%,330px); padding:7px; transform:rotate(2.2deg); box-shadow:0 40px 70px -30px #000;
+  flex:1; display:grid; min-height:176px; max-height:280px; padding:7px; transform:rotate(1.4deg); box-shadow:0 40px 70px -30px #000;
   background:repeating-linear-gradient(-45deg,var(--s-red) 0 11px,#111113 11px 22px,var(--s-paper) 22px 33px,#111113 33px 44px);
 }
 .s-envelope__face {
   display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:space-between; gap:8px;
-  aspect-ratio:1.9; padding:14px 16px; background:#1c1c1f; color:var(--s-ink);
+  padding:16px 20px; background:#1c1c1f; color:var(--s-ink);
 }
 .s-envelope p { display:grid; gap:2px; margin:0; font-size:12px; line-height:1.4; color:var(--tone-ink-muted); }
 .s-envelope b { font-weight:500; font-size:15px; letter-spacing:-.02em; color:var(--s-ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -631,7 +633,7 @@ main > #contact {
 
 /* Footer: one line. */
 .site-footer { min-height:var(--footer-height); display:flex; align-items:center; padding:8px 0; font-family:var(--s-font); }
-.site-footer .footer-inner { display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:8px 24px; max-width:1180px; }
+.site-footer .footer-inner { display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:8px 24px; }
 .site-footer .copyright { min-width:0; margin:0; font-size:13px; }
 .site-footer .footer-links { flex:none; flex-wrap:nowrap; gap:16px; }
 .site-footer .footer-links .round-icon { width:40px; height:40px; }
@@ -640,14 +642,14 @@ main > #contact {
 
 /* Large monitors have room for slightly bigger type. */
 @media(min-width:1600px) and (min-height:860px) {
-  #contact .s-write,.site-footer .footer-inner { max-width:1360px; }
-  .s-letter { --letter-line:36px; font-size:18px; }
+  .s-letter { --letter-line:40px; font-size:19px; }
+  .s-letter .s-letter__block textarea { min-height:calc(var(--letter-line) * 5); }
   .s-chip span { min-height:40px; font-size:16px; }
-  .s-envelope { width:min(100%,380px); }
 }
 @media(max-width:900px) {
   main > #contact { min-height:0; }
   #contact .s-write { grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-template-areas:"head" "letter" "post"; row-gap:24px; }
+  .s-envelope { width:min(100%,420px); }
 }
 @media(max-width:767px) {
   main > #contact { padding-bottom:28px; }
