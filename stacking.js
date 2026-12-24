@@ -5,7 +5,7 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const revealSelector = [
   '.s-head', '.s-marquee', '.s-work__actions',
-  '.s-job', '.s-about__copy', '.developer-visual', '.s-cta__inner',
+  '.s-about__copy', '.developer-visual', '.s-cta__inner',
   '.connect-intro', '.s-letter', '.s-post'
 ].join(',');
 

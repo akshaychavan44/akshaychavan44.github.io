@@ -1,7 +1,7 @@
 // Selected work. On wide screens every project sits in three staggered columns with the
 // section title at the top of the first one; smaller screens keep the simple grid and its
-// "View all projects" button. As a card scrolls in, its picture is uncovered from the
-// bottom up like a curtain, the text rises after it, and the device drifts slightly.
+// "View all projects" button. Once most of a card's space is on screen, its picture is
+// slowly uncovered from the bottom up, the text rises after it, and the device drifts slightly.
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 1000px)');
@@ -10,7 +10,7 @@ const DRIFT = 0.06; // how far a device lags behind the scroll
 export function setupWorkCards(section) {
   if (!section) return;
   arrange(section);
-  if (!reducedMotion.matches && 'IntersectionObserver' in window) animate(section);
+  if (!reducedMotion.matches) animate(section);
 }
 
 function arrange(section) {
@@ -60,16 +60,24 @@ function arrange(section) {
 function animate(section) {
   const cards = [...section.querySelectorAll('.s-project')];
   section.classList.add('is-animated');
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add('is-in');
-    observer.unobserve(entry.target);
-  }), { rootMargin: '0px 0px -12% 0px' });
-  // The picture and the text arrive separately, each when it reaches the screen.
-  cards.forEach(card => {
-    observer.observe(card);
-    observer.observe(card.querySelector('.s-project__body'));
+  // The picture and the text arrive separately. A picture waits until enough of it is on
+  // screen for the whole uncovering to be seen, however tall the card is.
+  let waiting = cards.flatMap(card => {
+    const media = card.querySelector('.s-project__media');
+    const body = card.querySelector('.s-project__body');
+    return [
+      { target: card, box: media || body, enough: box => Math.min(box.height * .6, innerHeight * .45) },
+      { target: body, box: body, enough: () => innerHeight * .1 },
+    ];
   });
+  function reveal() {
+    waiting = waiting.filter(({ target, box, enough }) => {
+      const bounds = box.getBoundingClientRect();
+      if (!bounds.height || innerHeight - bounds.top < enough(bounds)) return true;
+      target.classList.add('is-in');
+      return false;
+    });
+  }
   // Keyboard focus can land on a card before it has scrolled in.
   section.addEventListener('focusin', event => {
     const card = event.target.closest('.s-project');
@@ -81,6 +89,7 @@ function animate(section) {
   let pending = false;
   function drift() {
     pending = false;
+    reveal();
     devices.forEach(device => {
       const stage = device.parentElement.getBoundingClientRect();
       if (stage.bottom < -200 || stage.top > innerHeight + 200) return;
@@ -91,5 +100,6 @@ function animate(section) {
   const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(drift); } };
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
+  new ResizeObserver(schedule).observe(section); // "View all projects" makes more cards appear
   drift();
 }

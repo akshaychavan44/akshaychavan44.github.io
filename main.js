@@ -18,10 +18,12 @@ contentReady.then(async () => {
   await import('./script.js');
   const { setupStacking } = await import('./stacking.js');
   const { setupEduTimeline } = await import('./edu-timeline.js');
+  const { setupExperienceThread } = await import('./experience-thread.js');
   const { setupLetterForm } = await import('./letter-form.js');
   const { setupWorkCards } = await import('./work-cards.js');
   setupWorkCards(document.getElementById('projects'));
   setupStacking();
+  setupExperienceThread(document.getElementById('experience'));
   setupEduTimeline(document.querySelector('.s-edu'));
   setupLetterForm(document.getElementById('letterForm'));
 }).finally(revealPortfolio);
