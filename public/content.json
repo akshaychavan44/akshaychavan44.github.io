@@ -161,6 +161,65 @@
       "visible": true
     },
     {
+      "id": "project-11",
+      "title": "Clinic Booking — Appointment System",
+      "description": "A booking system for clinics. Patients pick a doctor and a free time from a link, without a login, in English, Hindi or Marathi. Reception runs the day with live appointments, walk-in tokens and WhatsApp reminders, while admins manage doctors, timings, holidays and staff.",
+      "image": "/images/clinic-booking.jpg",
+      "imageAlt": "Clinic Booking appointments page for today with an add walk-in button and a reminder prompt",
+      "liveUrl": "https://clinic-booking-rouge.vercel.app/",
+      "githubUrl": "",
+      "category": "Full Stack",
+      "tags": [
+        "Java",
+        "Spring Boot",
+        "Next.js",
+        "Tailwind CSS",
+        "PostgreSQL (Neon)",
+        "Docker"
+      ],
+      "placement": "selected",
+      "visible": true
+    },
+    {
+      "id": "project-12",
+      "title": "Job Searcher — AI Job Search Agent",
+      "description": "A personal job search agent. Every morning it collects new developer openings from company career pages and the web, keeps the ones in chosen cities, and uses Gemini to score each job against a resume with a short verdict. Password protected.",
+      "image": "/images/job-searcher.jpg",
+      "imageAlt": "Job Searcher openings page with counts of new matches and a list of scored jobs",
+      "liveUrl": "https://job-searcher-delta-nine.vercel.app/",
+      "githubUrl": "",
+      "category": "Personal Project",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Turso (SQLite)",
+        "Google Gemini",
+        "Vercel"
+      ],
+      "placement": "selected",
+      "visible": true
+    },
+    {
+      "id": "project-13",
+      "title": "MemoryOS — AI Voice Companion",
+      "description": "A voice-first AI companion with a long-term memory. Ask a question out loud and it answers from your own notes. It also turns recorded meetings into transcripts with action items, and builds quizzes with spaced repetition from what you save.",
+      "image": "/images/memoryos.jpg",
+      "imageAlt": "MemoryOS talk screen with a microphone button, a question box and note shortcuts",
+      "liveUrl": "https://memoryos-eosin.vercel.app/",
+      "githubUrl": "",
+      "category": "Personal Project",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Neon PostgreSQL",
+        "pgvector",
+        "Vercel AI SDK",
+        "Google Gemini"
+      ],
+      "placement": "selected",
+      "visible": true
+    },
+    {
       "id": "project-8",
       "title": "Jewelrex",
       "description": "A full-stack luxury fine jewelry marketplace and bespoke commission platform connecting collectors with independent jewelers. Supports 0% commission and direct communication between clients and jewelers.",

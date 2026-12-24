@@ -692,6 +692,13 @@ main > #contact {
   .s-edu__card:is(:hover,:active,.is-selected) { transform:none; }
 }
 
+/* Opening scene (hero-entrance.js): one inline block per falling word. */
+.s-word { display:inline-block; white-space:nowrap; }
+
+/* Section headings also come down from above as they scroll in. */
+:is(.s-head,.s-cta__inner,.connect-intro).motion-reveal:not(.is-visible) { translate:0 -72px; }
+:is(.s-head,.s-cta__inner,.connect-intro).motion-reveal.is-visible { transition-duration:.9s,1.3s; }
+
 /* Reveal on entry — reuses the existing .motion-reveal / .is-visible transition. */
 .motion-reveal { transition-duration:.8s,.9s; }
 

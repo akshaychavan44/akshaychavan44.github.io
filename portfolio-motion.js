@@ -1,3 +1,4 @@
+import { playHeroEntrance } from './hero-entrance.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -82,6 +83,7 @@ export function setupNameIntro() {
     page.forEach((element, i) => { element.inert = previousInert[i]; });
     document.documentElement.classList.remove('intro-playing');
     reducedMotion.removeEventListener('change', onMotionChange);
+    playHeroEntrance(); // only when the intro was skipped; otherwise it is already running
     if (restoreFocus && (keyboardInteraction || previousFocus !== document.body)) {
       const target = previousFocus !== document.body && previousFocus?.isConnected ? previousFocus : document.querySelector('.brand');
       target?.focus({ preventScroll: true });
@@ -150,10 +152,12 @@ export function setupNameIntro() {
       animations.push(caption.animate([{ opacity: .85 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }));
       animations.push(skip.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 260, duration: 350, fill: 'forwards' }));
       animations.push(backdrop.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 200, duration: 450, easing, fill: 'forwards' }));
-      const content = [document.querySelector('.site-header'), document.querySelector('main')];
-      content.forEach(element => animations.push(element.animate([
-        { opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'translateY(0)' }
-      ], { delay: 200, duration: 650, easing, fill: 'both' })));
+      // The hero's words start falling while the name is still fading away.
+      playHeroEntrance(860);
+      animations.push(document.querySelector('.site-header').animate([
+        { opacity: 0, transform: 'translateY(-100%)' }, { opacity: 1, transform: 'translateY(0)' }
+      ], { delay: 420, duration: 850, easing, fill: 'both' }));
+      animations.push(document.querySelector('main').animate([{ opacity: 0 }, { opacity: 1 }], { delay: 200, duration: 450, easing, fill: 'both' }));
       await Promise.all(animations.filter(animation => !entrance.includes(animation)).map(animation => animation.finished));
     } catch { /* Skip or reduced motion cancels the current sequence. */ }
     finally { cleanup(); }
