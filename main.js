@@ -19,6 +19,8 @@ contentReady.then(async () => {
   const { setupStacking } = await import('./stacking.js');
   const { setupEduTimeline } = await import('./edu-timeline.js');
   const { setupLetterForm } = await import('./letter-form.js');
+  const { setupWorkCards } = await import('./work-cards.js');
+  setupWorkCards(document.getElementById('projects'));
   setupStacking();
   setupEduTimeline(document.querySelector('.s-edu'));
   setupLetterForm(document.getElementById('letterForm'));
