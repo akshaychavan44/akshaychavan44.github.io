@@ -363,7 +363,7 @@ main > [data-tone=dark] { --s-text:var(--s-ink); --s-text-muted:#ffffff94; --s-l
 .s-work__column .s-project__links { margin-top:16px; }
 
 /* Scroll-in: the picture is uncovered from the bottom up at a slow, even pace, then the text rises. */
-.s-work { --curtain-time:3.4s; --curtain-ease:cubic-bezier(.4,.05,.45,1); }
+.s-work { --curtain-time:2.5s; --curtain-ease:cubic-bezier(.4,.05,.45,1); }
 .s-project__media { overflow:hidden; }
 .is-animated .s-project__media {
   --curtain-radius:clamp(18px,2vw,28px);
@@ -371,13 +371,13 @@ main > [data-tone=dark] { --s-text:var(--s-ink); --s-text-muted:#ffffff94; --s-l
 }
 .is-animated .s-project.is-in .s-project__media { clip-path:inset(0 round var(--curtain-radius)); }
 .is-animated .s-project__body { opacity:0; }
-.is-animated .s-project__body.is-in { opacity:1; animation:s-card-rise 1.5s var(--s-ease) .35s backwards; }
+.is-animated .s-project__body.is-in { opacity:1; animation:s-card-rise 1.2s var(--s-ease) .25s backwards; }
 @keyframes s-card-rise {
   from { opacity:0; transform:translateY(26px) skewY(3deg) rotate(1.2deg); }
   to { opacity:1; transform:none; }
 }
 @media(max-width:767px) {
-  .s-work { --curtain-time:2.8s; }
+  .s-work { --curtain-time:2.1s; }
 }
 @media(prefers-reduced-motion:reduce) {
   .is-animated .s-project__media { clip-path:none; transition:none; }
