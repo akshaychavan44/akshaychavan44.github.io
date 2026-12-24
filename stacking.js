@@ -5,8 +5,8 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const revealSelector = [
   '.s-head', '.s-marquee', '.s-project', '.s-work__actions',
-  '.s-job', '.s-about__copy', '.developer-visual', '.s-edu__row', '.s-cta__inner',
-  '.editorial-label', '.connect-intro', '.connect-details'
+  '.s-job', '.s-about__copy', '.developer-visual', '.s-cta__inner',
+  '.connect-intro', '.s-letter', '.s-post'
 ].join(',');
 
 export function setupStacking() {
@@ -16,6 +16,7 @@ export function setupStacking() {
   if (!panels.length) return;
   let headerHeight = header.offsetHeight;
   let pending = false;
+  const letter = main.querySelector('.s-letter');
 
   function measure() {
     headerHeight = header.offsetHeight;
@@ -30,6 +31,8 @@ export function setupStacking() {
       if (markers.get(panel).getBoundingClientRect().top <= headerHeight + 2) current = panel;
     });
     if (header.dataset.tone !== current.dataset.tone) header.dataset.tone = current.dataset.tone || 'dark';
+    const letterBounds = letter?.getBoundingClientRect();
+    header.classList.toggle('is-over-letter', Boolean(letterBounds) && letterBounds.top < headerHeight && letterBounds.bottom > 0);
   }
 
   const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
@@ -46,7 +49,8 @@ export function setupStacking() {
     panel.before(marker);
     return [panel, marker];
   }));
-  const flowTop = panel => markers.get(panel).getBoundingClientRect().top + scrollY - headerHeight;
+  // Contact and the footer fill exactly one screen together, with the header floating over them.
+  const flowTop = panel => markers.get(panel).getBoundingClientRect().top + scrollY - (panel.id === 'contact' ? 0 : headerHeight);
   function scrollToPanel(panel, behavior) {
     scrollTo({ top: flowTop(panel), behavior });
     const heading = panel.querySelector('h1, h2, h3');

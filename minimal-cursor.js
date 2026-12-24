@@ -54,7 +54,7 @@ export function setupMinimalCursor() {
       document.documentElement.classList.add('minimal-cursor-active');
     }
     dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    cursor.classList.toggle('is-hovering', Boolean(event.target.closest('a, button, [role="button"], summary')));
+    cursor.classList.toggle('is-hovering', Boolean(event.target.closest('a, button, label, [role="button"], summary')));
     if (!frame) frame = requestAnimationFrame(draw);
   }
 

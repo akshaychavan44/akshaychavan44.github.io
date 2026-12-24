@@ -17,5 +17,9 @@ const revealPortfolio = setupNameIntro();
 contentReady.then(async () => {
   await import('./script.js');
   const { setupStacking } = await import('./stacking.js');
+  const { setupEduTimeline } = await import('./edu-timeline.js');
+  const { setupLetterForm } = await import('./letter-form.js');
   setupStacking();
+  setupEduTimeline(document.querySelector('.s-edu'));
+  setupLetterForm(document.getElementById('letterForm'));
 }).finally(revealPortfolio);

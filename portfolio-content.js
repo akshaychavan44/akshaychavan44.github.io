@@ -23,6 +23,14 @@ export function renderContent(data) {
   text('.s-about__focus-text', p.focusDescription);
   text('.s-hero__location, .s-about__location, .location-value', p.location);
   text('.about-title', p.role);
+  // Letter form: greeting, envelope address, and where the letter is sent.
+  text('.s-letter__first', p.name.trim().split(/\s+/)[0]);
+  text('.s-envelope__name', p.name);
+  text('.s-envelope__place', p.location);
+  const letter = document.getElementById('letterForm');
+  letter.dataset.email = p.email;
+  letter.dataset.phone = p.phone || '';
+  letter.querySelector('[value="whatsapp"]').hidden = !p.phone;
   text('.contact-title', p.contactTitle);
   text('.connect-intro > p', p.contactIntro);
   text('.footer-description', p.footerDescription);

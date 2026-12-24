@@ -102,7 +102,7 @@ if (moreToggle && moreProjects) {
   });
 }
 // Education entries: click (or Enter / Space) selects one; selecting it again clears it.
-const eduRows = [...document.querySelectorAll('.s-edu__row')];
+const eduRows = [...document.querySelectorAll('.s-edu__card')];
 const setEduSelected = row => {
   const select = row.getAttribute('aria-pressed') !== 'true';
   eduRows.forEach(other => {
