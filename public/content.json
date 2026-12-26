@@ -220,6 +220,25 @@
       "visible": true
     },
     {
+      "id": "project-14",
+      "title": "TLantern — Web App Security Tool",
+      "description": "A security tool that detects attacks on web apps and responds to them. A small plugin sends security events to a Spring Boot backend, which spots password guessing, SQL injection, stolen sessions, and users opening other people’s data. It can block an attacker for a limited time, with one-click undo, and a live dashboard explains each incident in simple words.",
+      "image": "/images/tlantern.jpg",
+      "imageAlt": "TLantern overview page with a pixel-art lantern glowing in a snowy night scene",
+      "liveUrl": "https://threatlantern.vercel.app/login",
+      "githubUrl": "",
+      "category": "Personal Project",
+      "tags": [
+        "TypeScript",
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Next.js"
+      ],
+      "placement": "selected",
+      "visible": true
+    },
+    {
       "id": "project-8",
       "title": "Jewelrex",
       "description": "A full-stack luxury fine jewelry marketplace and bespoke commission platform connecting collectors with independent jewelers. Supports 0% commission and direct communication between clients and jewelers.",
