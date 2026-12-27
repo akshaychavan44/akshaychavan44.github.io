@@ -363,7 +363,7 @@ main > [data-tone=dark] { --s-text:var(--s-ink); --s-text-muted:#ffffff94; --s-l
 .s-work__column .s-project__links { margin-top:16px; }
 
 /* Scroll-in: the picture is uncovered from the bottom up at a slow, even pace, then the text rises. */
-.s-work { --curtain-time:2.5s; --curtain-ease:cubic-bezier(.4,.05,.45,1); }
+.s-work { --curtain-time:1.8s; --curtain-ease:cubic-bezier(.4,.05,.45,1); }
 .s-project__media { overflow:hidden; }
 .is-animated .s-project__media {
   --curtain-radius:clamp(18px,2vw,28px);
@@ -377,7 +377,7 @@ main > [data-tone=dark] { --s-text:var(--s-ink); --s-text-muted:#ffffff94; --s-l
   to { opacity:1; transform:none; }
 }
 @media(max-width:767px) {
-  .s-work { --curtain-time:2.1s; }
+  .s-work { --curtain-time:1.5s; }
 }
 @media(prefers-reduced-motion:reduce) {
   .is-animated .s-project__media { clip-path:none; transition:none; }

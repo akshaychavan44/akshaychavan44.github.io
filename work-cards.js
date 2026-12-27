@@ -1,7 +1,7 @@
 // Selected work. On wide screens every project sits in three staggered columns with the
 // section title at the top of the first one; smaller screens keep the simple grid and its
-// "View all projects" button. Once most of a card's space is on screen, its picture is
-// slowly uncovered from the bottom up, the text rises after it, and the device drifts slightly.
+// "View all projects" button. Once a good part of a card's space is on screen, its picture is
+// uncovered from the bottom up, the text rises after it, and the device drifts slightly.
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 1000px)');
@@ -66,7 +66,7 @@ function animate(section) {
     const media = card.querySelector('.s-project__media');
     const body = card.querySelector('.s-project__body');
     return [
-      { target: card, box: media || body, enough: box => Math.min(box.height * .6, innerHeight * .45) },
+      { target: card, box: media || body, enough: box => Math.min(box.height * .45, innerHeight * .35) },
       { target: body, box: body, enough: () => innerHeight * .1 },
     ];
   });
