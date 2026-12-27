@@ -239,6 +239,25 @@
       "visible": true
     },
     {
+      "id": "project-15",
+      "title": "WebAudit AI — Chrome Extension",
+      "description": "Chrome extension that checks any website you open and explains its real problems in simple words. One click gives a score out of 100 and a list of what to fix, biggest problems first: broken links, buttons and forms that don’t work, layout on six screen sizes, page errors, speed, security and accessibility.",
+      "image": "/images/webaudit-ai.jpg",
+      "imageAlt": "WebAudit AI open on this portfolio, showing a score of 99 out of 100 and one problem to fix",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/akshaychavan44/Website_Parser",
+      "category": "Personal Project",
+      "tags": [
+        "TypeScript",
+        "Chrome Extension",
+        "axe-core",
+        "Playwright",
+        "Vitest"
+      ],
+      "placement": "selected",
+      "visible": true
+    },
+    {
       "id": "project-8",
       "title": "Jewelrex",
       "description": "A full-stack luxury fine jewelry marketplace and bespoke commission platform connecting collectors with independent jewelers. Supports 0% commission and direct communication between clients and jewelers.",
