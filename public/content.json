@@ -258,6 +258,26 @@
       "visible": true
     },
     {
+      "id": "project-16",
+      "title": "Faultline — Electrical Digital Twin",
+      "description": "A web app that turns 2D AutoCAD drawings (DWG or DXF) into 3D building models you can click and follow. It counts symbols and totals pipe lengths by size, with a CSV download for Excel, and was checked on a real fire-fighting floor plan with 80 sprinklers and about 307 m of pipe. A demo traces simulated overload, low voltage and overheating to the likely source.",
+      "image": "/images/faultline.jpg",
+      "imageAlt": "Faultline start page with the heading See your drawing in 3D above an office drawing shown as a 3D model",
+      "liveUrl": "https://electrical-twin.vercel.app/",
+      "githubUrl": "https://github.com/akshaychavan44/Electrical_Twin",
+      "category": "Personal Project",
+      "tags": [
+        "Java",
+        "Spring Boot",
+        "Spring Security",
+        "PostgreSQL",
+        "Flyway",
+        "Next.js"
+      ],
+      "placement": "selected",
+      "visible": true
+    },
+    {
       "id": "project-8",
       "title": "Jewelrex",
       "description": "A full-stack luxury fine jewelry marketplace and bespoke commission platform connecting collectors with independent jewelers. Supports 0% commission and direct communication between clients and jewelers.",
