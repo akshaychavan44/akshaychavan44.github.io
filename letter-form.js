@@ -1,12 +1,17 @@
 // "Dear Akshay" letter in the Contact section. The site has no server, so sending
 // hands the finished letter to the visitor's own email (Gmail on a computer, the
 // mail app on a phone) or to WhatsApp, already written. They press Send there.
+// First the letter is sealed in its envelope (letter-seal.js).
 
+import { sealLetter } from './letter-seal.js';
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const touchDevice = matchMedia('(hover: none) and (pointer: coarse)');
 
 export function setupLetterForm(form) {
   if (!form) return;
-  const status = form.querySelector('.s-letter__status');
+  const host = form.parentElement;
+  const sealed = document.getElementById('letterSealed');
   const envelopeFrom = document.querySelector('.s-envelope__from');
   const signature = form.querySelector('.s-letter__signature');
   const { name, email, message } = form.elements;
@@ -62,17 +67,43 @@ export function setupLetterForm(form) {
     return { url: `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, place: 'Gmail' };
   }
 
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const { url, place } = destination(event.submitter?.value);
+  function openMessage(url) {
     if (url.startsWith('mailto:')) location.href = url;
-    else window.open(url, '_blank', 'noopener');
-    // The letter stays on the page, and the link covers a blocked pop-up.
-    const retry = document.createElement('a');
-    retry.href = url;
-    retry.target = '_blank';
-    retry.rel = 'noopener noreferrer';
-    retry.textContent = 'Open it again';
-    status.replaceChildren(`Your letter is ready in ${place}. Press Send there to post it. `, retry);
+    // Browsers only allow a new tab for a few seconds after a click; past that, skip the
+    // "pop-up blocked" warning and leave it to the button.
+    else if (navigator.userActivation?.isActive !== false) window.open(url, '_blank', 'noopener');
+  }
+
+  function showSealed(url, place) {
+    host.classList.add('is-sealed');
+    sealed.querySelectorAll('.s-sealed__place').forEach(el => { el.textContent = place; });
+    const link = sealed.querySelector('a');
+    link.href = url;
+    link.target = url.startsWith('mailto:') ? '_self' : '_blank';
+    sealed.hidden = false;
+    sealed.focus({ preventScroll: true });
+    sealed.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (form.inert) return; // already being sealed
+    const { url, place } = destination(event.submitter?.value);
+    form.inert = true;
+    if (!reducedMotion.matches) {
+      // The scene is decoration: if it fails, the letter still goes out.
+      await sealLetter(host, form, host.querySelector('.s-envelope')).catch(error => console.error('Letter animation stopped:', error));
+    }
+    showSealed(url, place);
+    openMessage(url);
+  });
+
+  // The letter keeps its text, so it can be corrected and sealed again.
+  sealed.querySelector('.s-sealed__back').addEventListener('click', () => {
+    sealed.hidden = true;
+    host.classList.remove('is-sealed');
+    form.inert = false;
+    message.focus({ preventScroll: true });
+    form.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   });
 }

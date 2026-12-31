@@ -124,8 +124,15 @@
                   <button class="s-letter__alt" type="submit" name="channel" value="whatsapp">or send it on WhatsApp</button>
                 </div>
               </div>
-              <p class="s-letter__status" role="status"></p>
             </form>
+            <div class="s-sealed" id="letterSealed" role="group" aria-labelledby="sealedTitle" tabindex="-1" hidden>
+              <h3 class="s-sealed__title" id="sealedTitle">Sealed and ready<span class="s-accent">.</span></h3>
+              <p>Your letter is written out in <span class="s-sealed__place">Gmail</span>. Press Send there to post it.</p>
+              <div class="s-sealed__actions">
+                <a class="s-btn s-btn--light" href="#contact" rel="noopener noreferrer"><span>Open <span class="s-sealed__place">Gmail</span></span> <span class="s-btn__icon" aria-hidden="true">↗</span></a>
+                <button class="s-sealed__back" type="button">Back to my letter</button>
+              </div>
+            </div>
           <div class="s-post">
             <ul class="s-reach">
               <li><span>Email</span><a class="contact-val" href="mailto:akshaychavan44.ac@gmail.com">akshaychavan44.ac@gmail.com</a><button class="copy-email-link" id="copyEmailBtn" aria-label="Copy email address">Copy</button></li>

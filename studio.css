@@ -561,6 +561,7 @@ main > #contact {
   padding-block:calc(var(--header-height,67px) + clamp(18px,3.4vh,40px)) clamp(18px,3.4vh,40px);
 }
 #contact .s-write {
+  position:relative; /* letter-seal.js places the envelope copy inside it */
   display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); grid-template-rows:auto 1fr;
   grid-template-areas:"letter head" "letter post"; column-gap:clamp(36px,4.4vw,80px); row-gap:18px;
 }
@@ -636,9 +637,6 @@ main > #contact {
 }
 .s-letter__alt:hover { color:var(--s-red); }
 #contact .s-letter :is(button,a):focus-visible { outline:2px solid var(--s-red); outline-offset:3px; }
-.s-letter__status { font-size:14px; line-height:1.5; letter-spacing:-.01em; }
-.s-letter__status:not(:empty) { margin-top:14px; padding-top:12px; border-top:1px solid #0000001f; }
-.s-letter__status a { text-decoration:underline; text-underline-offset:4px; }
 
 .s-post { display:flex; flex-direction:column; justify-content:space-between; gap:18px; min-width:0; }
 .s-envelope {
@@ -665,6 +663,29 @@ main > #contact {
 .s-stamp__art span { font-size:7px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; }
 .s-stamp__art b { overflow:visible; color:#fff; font-size:24px; font-weight:500; line-height:.8; letter-spacing:-.07em; }
 .s-stamp__art i { font-style:normal; color:var(--s-black); }
+
+/* Sealing scene (letter-seal.js): envelope back and flap (1), the letter (2), envelope front (3). */
+.is-sealing .s-letter { z-index:2; }
+.s-seal__back { position:absolute; z-index:1; transform:rotate(1.4deg); background:#0b0b0c; }
+/* Upright stripes, so both slopes of the flap match; the envelope's slanted ones smear along the left one. */
+.s-seal__flap {
+  position:absolute; inset:auto 0 calc(100% - 1px); height:50%; clip-path:polygon(0 100%,50% 0,100% 100%); transform:rotateX(-90deg); transform-origin:bottom;
+  background:repeating-linear-gradient(90deg,var(--s-red) 0 15px,#111113 15px 31px,var(--s-paper) 31px 46px,#111113 46px 62px);
+}
+.s-seal__flap::before { content:''; position:absolute; inset:8px 18px 0; background:#29292d; clip-path:inherit; }
+.s-envelope.s-seal__front { position:absolute; z-index:3; display:grid; min-height:0; max-height:none; }
+.s-seal__postmark { position:absolute; top:22px; right:44px; width:150px; opacity:0; transform:rotate(-9deg); color:var(--s-paper); }
+.s-seal__postmark text { fill:currentColor; stroke:none; font-family:var(--s-font); font-weight:600; letter-spacing:.08em; }
+:is(.is-sealing,.is-sealed) .s-post .s-envelope,.is-sealed .s-letter { visibility:hidden; }
+
+/* Shown in the letter's place once it is sealed. */
+.s-sealed { grid-area:letter; align-self:center; outline:0; }
+.s-sealed[hidden] { display:none; }
+#contact .s-sealed__title { margin:0; font-family:var(--s-font); font-size:clamp(36px,4.6vw,68px); font-weight:400; line-height:1; letter-spacing:-.05em; }
+.s-sealed p { max-width:40ch; margin:18px 0 28px; font-size:16px; line-height:1.6; color:var(--tone-ink-muted); }
+.s-sealed__actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; }
+.s-sealed__back { min-height:44px; padding:0; border:0; background:none; color:var(--tone-ink-muted); font:500 14px var(--s-font); text-decoration:underline; text-underline-offset:5px; transition:color .25s ease; }
+.s-sealed__back:hover { color:var(--s-ink); }
 
 /* While the white letter passes under the dark header, the bar turns solid so its links stay readable. */
 .site-header.is-over-letter { background:#111113f2; }
