@@ -43,7 +43,7 @@ Projects and profile text come from `public/content.json`. Experience, Education
 
 ## Live Demo
 
-https://akshaychavan44.github.io
+https://akshaychavan44githubio.vercel.app
 
 ## Contact
 

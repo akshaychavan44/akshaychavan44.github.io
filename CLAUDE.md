@@ -1,7 +1,7 @@
 # Portfolio — project notes for Claude
 
 Personal portfolio for Akshay Chavan. Vanilla HTML/CSS/JS built with Vite. No framework, no tests for the public site.
-Live: https://akshaychavan44.github.io (repo: akshaychavan44/akshaychavan44.github.io, branch `main`). `vercel.json` also configures a Vite build to `dist`.
+Live: https://akshaychavan44githubio.vercel.app (repo: akshaychavan44/akshaychavan44.github.io, branch `main`; Vercel builds it to `dist` on every push, see `vercel.json`). GitHub Pages also serves the repo, but as unbuilt source that cannot run, so a script at the top of `index.html` forwards https://akshaychavan44.github.io to the Vercel site. Check the live site on Vercel, in a browser.
 
 ## Commands
 - `npm run dev` — dev server at http://localhost:5173 (`.claude/launch.json` uses 127.0.0.1:5174).
